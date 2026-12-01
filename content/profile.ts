@@ -29,23 +29,54 @@ export const profile: Profile = {
         {
             school: "University at Albany",
             degree: "B.S. Computer Science",
-            years: "Feb 2026 – Dec 2027",
-            note: ["GPA 4.0."],
+            years: "Feb 2026 – Dec 2027 (expected)",
+            location: "Albany, NY",
+            details: [
+                { label: "gpa", value: ["4.0 / 4.0"] },
+                {
+                    label: "honors",
+                    value: [
+                        {
+                            text: "Dean’s List, Spring 2026",
+                            href: "https://ualbany.meritpages.com/stories/UAlbany-Recognizes-Oleh-Shulha-for-Spring-2026-Dean-s-List/192432845",
+                        },
+                    ],
+                },
+                {
+                    label: "coursework",
+                    value: [
+                        "Design and Analysis of Algorithms, Database Systems, Principles of Programming Languages, C and Computer Organization, Discrete Structures",
+                    ],
+                },
+            ],
             initials: "UA",
             logo: "content/logos/ualbany.png",
             href: "https://www.linkedin.com/school/university-at-albany/",
         },
         {
             school: "Kharkiv Computer Applied College",
-            degree: "Associate in Software Engineering",
+            degree: "Associate Degree in Software Engineering",
             years: "Sep 2021 – Jun 2025",
-            note: [
-                "GPA 3.88, full scholarship. Diploma project: ",
+            location: "Kharkiv, Ukraine",
+            details: [
+                { label: "gpa", value: ["3.88 / 4.0"] },
+                { label: "honors", value: ["Full scholarship for academic excellence"] },
+                { label: "equivalent", value: ["Two-year U.S. degree"] },
                 {
-                    text: "Medical Clinic Management System",
-                    href: "https://github.com/ShulhaOleh/DiplomaProject",
+                    label: "coursework",
+                    value: [
+                        "Algorithms and Data Structures, Object-Oriented Programming, Databases, Operating Systems, Computer Networks, Software Testing",
+                    ],
                 },
-                ".",
+                {
+                    label: "diploma",
+                    value: [
+                        {
+                            text: "Medical Clinic Management System",
+                            href: "https://github.com/ShulhaOleh/DiplomaProject",
+                        },
+                    ],
+                },
             ],
             initials: "KC",
             logo: "content/logos/compcollege.png",
@@ -55,7 +86,7 @@ export const profile: Profile = {
             school: "IT STEP Academy",
             degree: "Certificate in Software Engineering",
             years: "Feb 2018 – Jan 2022",
-            note: ["GPA 3.54. Kharkiv, Ukraine."],
+            location: "Kharkiv, Ukraine",
             initials: "IT",
             logo: "content/logos/itstep.jpg",
             href: "https://www.linkedin.com/company/step-it-academy",

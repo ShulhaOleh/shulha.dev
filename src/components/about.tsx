@@ -98,17 +98,36 @@ function EducationRow({ school }: { school: Education }) {
                 ) : (
                     <span safe>{school.school}</span>
                 )}
-                <span safe>{`, ${school.degree}`}</span>
             </span>
-            <span
-                class="col-start-2 font-mono text-[13px] whitespace-nowrap text-muted sm:col-start-auto"
-                safe
-            >
-                {school.years}
+            <span class="col-start-2 sm:row-start-2" safe>
+                {school.degree}
             </span>
-            <p class="col-start-2 text-muted sm:col-span-2">
-                <Rich parts={school.note} />
-            </p>
+            {/* One line on mobile; on sm+ `contents` puts dates beside the school and location beside the degree, like the resume. */}
+            <span class="col-start-2 flex flex-wrap gap-x-1.5 font-mono text-[13px] text-muted sm:contents">
+                <span class="whitespace-nowrap sm:col-start-3 sm:row-start-1 sm:text-right" safe>
+                    {school.years}
+                </span>
+                <span aria-hidden="true" class="sm:hidden">
+                    ·
+                </span>
+                <span class="whitespace-nowrap sm:col-start-3 sm:row-start-2 sm:text-right" safe>
+                    {school.location}
+                </span>
+            </span>
+            {school.details && (
+                <dl class="col-start-2 mt-2.5 grid grid-cols-[88px_minmax(0,1fr)] gap-x-4 gap-y-1.5 sm:col-span-2">
+                    {school.details.map((detail) => (
+                        <>
+                            <dt class="pt-0.5 font-mono text-[13px] text-muted" safe>
+                                {detail.label}
+                            </dt>
+                            <dd class="text-muted">
+                                <Rich parts={detail.value} />
+                            </dd>
+                        </>
+                    ))}
+                </dl>
+            )}
         </div>
     );
 }

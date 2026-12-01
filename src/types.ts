@@ -14,11 +14,17 @@ export interface ContactLink {
     newTab?: boolean;
 }
 
+export interface EducationDetail {
+    label: string;
+    value: RichText;
+}
+
 export interface Education {
     school: string;
     degree: string;
     years: string;
-    note: RichText;
+    location: string;
+    details?: EducationDetail[];
     initials: string;
     logo?: string;
     href?: string;
