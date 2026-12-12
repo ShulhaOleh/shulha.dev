@@ -55,7 +55,7 @@ export const builtProjects: BuiltProject[] = [
 ];
 
 export const contributionRules: ContributionRules = {
-    ignoreOwners: ["ShulhaOleh", "modrexio", "RefractMC"],
+    ignoreOwners: ["ShulhaOleh", "modrexio", "RefractMC", "lexmit"],
     maxPerRepo: 3,
     collapse: [
         {
