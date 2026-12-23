@@ -27,7 +27,6 @@ export interface ContributionGroup {
     repo: string
     url: string
     avatar: string
-    count: number
     lines: ContributionLine[]
     more: number
     moreUrl: string
@@ -39,7 +38,6 @@ export interface ViewModel {
     built: BuiltView[]
     featured: BuiltView[]
     groups: ContributionGroup[]
-    prCount: number
 }
 
 export async function loadSnapshot(): Promise<GithubSnapshot> {
@@ -140,7 +138,6 @@ function buildContributions(snapshot: GithubSnapshot): ContributionGroup[] {
             repo: first.repo,
             url: first.repoUrl,
             avatar: avatarPath(snapshot, first.owner),
-            count: prs.length,
             lines,
             more: Math.max(0, entries.length - contributionRules.maxPerRepo),
             moreUrl: searchUrl,
@@ -155,14 +152,11 @@ function buildContributions(snapshot: GithubSnapshot): ContributionGroup[] {
 
 export function buildViewModel(snapshot: GithubSnapshot): ViewModel {
     const built = buildBuilt(snapshot)
-    const groups = buildContributions(snapshot)
-
     return {
         profile,
         avatar: avatarPath(snapshot, snapshot.login),
         built,
         featured: built.filter((project) => project.featured),
-        groups,
-        prCount: groups.reduce((sum, group) => sum + group.count, 0),
+        groups: buildContributions(snapshot),
     }
 }

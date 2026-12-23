@@ -6,12 +6,10 @@ function TabLink({
     tab,
     icon,
     label,
-    count,
 }: {
     tab: 'about' | 'projects'
     icon: IconName
     label: string
-    count?: number
 }) {
     return (
         <a
@@ -21,11 +19,6 @@ function TabLink({
         >
             <Icon name={icon} />
             {label}
-            {count !== undefined && (
-                <span class="ml-1 font-mono text-xs font-normal text-muted md:ml-auto">
-                    {count}
-                </span>
-            )}
         </a>
     )
 }
@@ -73,12 +66,7 @@ export function Sidebar({ vm }: { vm: ViewModel }) {
 
             <nav aria-label="Sections" class="flex gap-6 md:flex-col md:gap-0.5">
                 <TabLink tab="about" icon="about" label="About" />
-                <TabLink
-                    tab="projects"
-                    icon="projects"
-                    label="Projects"
-                    count={vm.built.length + vm.prCount}
-                />
+                <TabLink tab="projects" icon="projects" label="Projects" />
             </nav>
 
             <div class="flex flex-wrap gap-x-5 gap-y-2 font-mono text-[13px] md:flex-col">

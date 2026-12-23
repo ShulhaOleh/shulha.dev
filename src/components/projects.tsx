@@ -75,7 +75,6 @@ function RepoGroup({ group }: { group: ContributionGroup }) {
                 <span class="min-w-0 truncate" safe>
                     {group.repo}
                 </span>
-                <span class="ml-auto text-xs text-muted">{group.count}</span>
             </a>
             <ul class="mt-2 ml-7.5 flex flex-col gap-1.5">
                 {group.lines.map((line) => (
@@ -118,8 +117,8 @@ export function ProjectsPanel({ vm }: { vm: ViewModel }) {
                 class="flex w-max border border-line font-mono text-[13px]"
             >
                 <FilterButton filter="all" label="All" />
-                <FilterButton filter="built" label={`Built ${vm.built.length}`} />
-                <FilterButton filter="contributed" label={`Contributed ${vm.prCount}`} />
+                <FilterButton filter="built" label="Built" />
+                <FilterButton filter="contributed" label="Contributed" />
             </div>
 
             <div data-group="built">
@@ -133,7 +132,7 @@ export function ProjectsPanel({ vm }: { vm: ViewModel }) {
 
             <div data-group="contributed">
                 <SectionTitle
-                    count={`${vm.prCount} PRs, ${repoCount} ${repoCount === 1 ? 'repo' : 'repos'}`}
+                    count={`${repoCount} ${repoCount === 1 ? 'repo' : 'repos'}`}
                     aside={
                         <>
                             <span class="flex items-center gap-1.5">
