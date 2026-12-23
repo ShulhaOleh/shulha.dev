@@ -22,8 +22,8 @@ export function BaseHead({ vm, title }: { vm: ViewModel; title: string }) {
             <meta name="viewport" content="width=device-width, initial-scale=1" />
             <title safe>{title}</title>
             <meta name="color-scheme" content="light dark" />
-            {themeColor('#fbf1c7', 'light')}
-            {themeColor('#282828', 'dark')}
+            {themeColor('#f9f5d7', 'light')}
+            {themeColor('#1d2021', 'dark')}
             <script>{themeScript}</script>
             <link rel="icon" href={sized(vm.avatar, 32)} />
             <link rel="apple-touch-icon" href={vm.avatar} />

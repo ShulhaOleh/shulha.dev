@@ -7,11 +7,11 @@ import { root, type ViewModel } from './data.ts'
 const WIDTH = 1200
 const HEIGHT = 630
 
-const gruvboxDark = {
-    page: '#282828',
+const gruvboxDarkHard = {
+    page: '#1d2021',
     line: '#504945',
     ink: '#ebdbb2',
-    muted: '#a89984',
+    muted: '#bdae93',
     accent: '#fe8019',
 }
 
@@ -29,7 +29,7 @@ export async function renderOgImage(vm: ViewModel): Promise<Buffer> {
     const avatarFile = join(root, '.build', vm.avatar)
     const extension = avatarFile.split('.').pop() === 'jpg' ? 'jpeg' : 'png'
     const avatar = `data:image/${extension};base64,${readFileSync(avatarFile).toString('base64')}`
-    const colors = gruvboxDark
+    const colors = gruvboxDarkHard
 
     const card = el(
         'div',

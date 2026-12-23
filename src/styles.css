@@ -54,21 +54,21 @@
     --font-sans: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-    --color-page: #fbf1c7;
+    --color-page: #f9f5d7;
     --color-surface: #f2e5bc;
     --color-line: #d5c4a1;
     --color-ink: #3c3836;
-    --color-muted: #7c6f64;
+    --color-muted: #665c54;
     --color-accent: #af3a03;
 }
 
 :root {
     @variant dark {
-        --color-page: #282828;
-        --color-surface: #32302f;
+        --color-page: #1d2021;
+        --color-surface: #282828;
         --color-line: #504945;
         --color-ink: #ebdbb2;
-        --color-muted: #a89984;
+        --color-muted: #bdae93;
         --color-accent: #fe8019;
     }
 }
