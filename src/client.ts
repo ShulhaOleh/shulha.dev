@@ -44,10 +44,18 @@ themeToggle?.addEventListener('click', () => {
     localStorage.setItem('theme', theme)
 })
 
-window.addEventListener('hashchange', () => showTab(currentTab()))
+// A newly opened tab starts at the top. Entries already in the history are marked as visited,
+// so Back and Forward keep the scroll position the browser restores.
+window.addEventListener('hashchange', () => {
+    showTab(currentTab())
+    if (history.state === 'visited') return
+    history.replaceState('visited', '')
+    scrollTo(0, 0)
+})
 
 for (const button of filterButtons) {
     button.addEventListener('click', () => setFilter(button.dataset.filterButton ?? 'all'))
 }
 
 showTab(currentTab())
+history.replaceState('visited', '')
