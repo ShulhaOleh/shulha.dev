@@ -38,7 +38,7 @@ let timer: Timer | undefined;
 for (const dir of watched) {
     watch(join(root, dir), { recursive: true }, () => {
         clearTimeout(timer);
-        timer = setTimeout(build, 80);
+        timer = setTimeout(() => void build(), 80);
     });
 }
 

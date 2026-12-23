@@ -3,18 +3,17 @@
     "private": true,
     "license": "MIT",
     "type": "module",
-    "packageManager": "bun@1.4.4",
+    "packageManager": "bun@1.5.0",
     "scripts": {
         "dev": "bun scripts/dev.ts",
         "build": "bun scripts/build.ts",
         "deploy:rebuild": "wrangler deploy --config workers/rebuild/wrangler.jsonc",
         "fetch": "bun scripts/fetch-github.ts",
-        "typecheck": "tsc --noEmit",
-        "lint": "oxlint",
-        "lint:fix": "oxlint --fix",
+        "lint": "bun lint --max-warnings=0",
+        "lint:fix": "bun lint --fix",
         "format": "bun fmt",
         "format:check": "bun fmt --check",
-        "checks": "bun run format:check && bun run lint && bun run typecheck",
+        "checks": "bun run format:check && bun run lint",
         "prepare": "husky"
     },
     "dependencies": {
@@ -25,23 +24,17 @@
         "simple-icons": "^16.35.0"
     },
     "devDependencies": {
-        "@commitlint/cli": "^21.2.3",
-        "@commitlint/config-conventional": "^21.2.3",
-        "@commitlint/types": "^21.2.3",
         "@resvg/resvg-js": "^2.6.2",
         "@tabler/icons": "^3.49.0",
-        "@types/bun": "^1.4.4",
+        "@types/bun": "^1.5.0",
         "bun-plugin-tailwind": "^0.1.2",
         "devicon": "^2.17.0",
         "husky": "^9.1.7",
-        "oxlint": "^1.88.0",
-        "oxlint-tsgolint": "^7.0.2004",
         "satori": "^0.55.5",
         "sharp": "^0.35.5",
         "subset-font": "^2.9.0",
         "svgo": "^4.1.0",
         "tailwindcss": "^4.3.3",
-        "typescript": "^7.0.2",
         "wrangler": "^4.150.0"
     }
 }

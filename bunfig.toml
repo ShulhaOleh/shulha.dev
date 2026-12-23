@@ -3,3 +3,14 @@ printWidth = 100
 sortTailwindcss = { stylesheet = "./src/styles.css" }
 ignorePatterns = ["bun.lock"]
 sortPackageJson = false
+
+# Type-aware rules and type errors come from Bun's own checker, so typescript isn't installed.
+[lint]
+typeAware = true
+typeCheck = true
+
+[lint.categories]
+correctness = "error"
+
+[lint.rules]
+"@typescript-eslint/require-array-sort-compare" = "off"
