@@ -21,6 +21,7 @@ const lucide = {
     file: 'file-text',
     sun: 'sun',
     moon: 'moon',
+    sql: 'database',
 } as const
 
 // Icons that lucide and simple-icons don't have are stored in content/icons.
@@ -48,6 +49,7 @@ const brands = {
     bun: si.siBun,
     bash: si.siGnubash,
     git: si.siGit,
+    githubactions: si.siGithubactions,
     neovim: si.siNeovim,
     linux: si.siLinux,
 } as const

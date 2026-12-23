@@ -27,7 +27,9 @@ function FeaturedCard({ project }: { project: BuiltView }) {
             <Avatar src={project.avatar} size="lg" />
             <div>
                 <div class="font-mono text-xs text-muted" safe>
-                    {[project.role, project.release].filter((part) => part).join(' · ')}
+                    {[project.role, project.release, featured.downloads?.replace(' ', '\u00a0')]
+                        .filter((part) => part)
+                        .join(' · ')}
                 </div>
                 <h3 class="text-lg font-semibold" safe>
                     {project.name}

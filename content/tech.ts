@@ -7,6 +7,7 @@ export const tech = {
     csharp: { name: 'C#', icon: 'csharp' },
     cplusplus: { name: 'C++', icon: 'cplusplus' },
     python: { name: 'Python', icon: 'python' },
+    sql: { name: 'SQL', icon: 'sql' },
     shell: { name: 'Shell', icon: 'bash' },
     postgresql: { name: 'PostgreSQL', icon: 'postgresql' },
     mysql: { name: 'MySQL', icon: 'mysql' },
@@ -18,6 +19,7 @@ export const tech = {
     nodejs: { name: 'Node.js', icon: 'nodejs' },
     bun: { name: 'Bun', icon: 'bun' },
     git: { name: 'Git', icon: 'git' },
+    githubActions: { name: 'GitHub Actions', icon: 'githubactions' },
     neovim: { name: 'Neovim', icon: 'neovim' },
     linux: { name: 'Linux', icon: 'linux' },
 } as const satisfies Record<string, Tech>

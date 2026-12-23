@@ -9,9 +9,10 @@ export const profile: Profile = {
     languages: ['English', 'Ukrainian', 'Russian'],
     githubLogin: 'ShulhaOleh',
     url: 'https://shulha.dev',
+    title: 'Oleh Shulha · CS student at UAlbany',
     description:
         'Computer Science student at the University at Albany. Rust and TypeScript. Building Modrex, maintaining Refract.',
-    intro: "Computer Science student at the University at Albany. I write Rust, TypeScript and C#, and right now I'm building Modrex, a mod manager for Windows and Linux, and co-maintaining Refract, a Minecraft launcher. Looking for a software engineering internship.",
+    intro: 'Computer Science student at the University at Albany, graduating in December 2027. I write Rust and TypeScript. Looking for a software engineering internship for summer 2027.',
     links: [
         { label: 'oleh@shulha.dev', href: 'mailto:oleh@shulha.dev', icon: 'mail' },
         { label: 'ShulhaOleh', href: 'https://github.com/ShulhaOleh', icon: 'github' },
@@ -51,7 +52,7 @@ export const profile: Profile = {
             ],
             initials: 'UA',
             logo: 'content/logos/ualbany.png',
-            href: 'https://www.linkedin.com/school/university-at-albany/',
+            href: 'https://www.albany.edu/',
         },
         {
             school: 'Kharkiv Computer Applied College',
@@ -89,7 +90,7 @@ export const profile: Profile = {
             location: 'Kharkiv, Ukraine',
             initials: 'IT',
             logo: 'content/logos/itstep.jpg',
-            href: 'https://www.linkedin.com/company/step-it-academy',
+            href: 'https://itstep.org/',
         },
     ],
     skills: [
@@ -102,6 +103,7 @@ export const profile: Profile = {
                 tech.cplusplus,
                 tech.javascript,
                 tech.python,
+                tech.sql,
             ],
         },
         {
@@ -118,7 +120,7 @@ export const profile: Profile = {
         },
         {
             name: 'tools',
-            items: [tech.git, tech.neovim, tech.linux],
+            items: [tech.git, tech.githubActions, tech.neovim, tech.linux],
         },
     ],
 }

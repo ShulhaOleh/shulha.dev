@@ -13,7 +13,8 @@ export const builtProjects: BuiltProject[] = [
         role: 'founder',
         featured: {
             summary:
-                'Cross-platform mod manager: one-click installs, mod updates and load-order management across several games. Rust backend, React and TypeScript front end, on Tauri.',
+                'Mod manager for Windows and Linux. One-click installs, updates and load order across several games. I built the Rust backend that finds installed games, extracts archives and manages files, and automated the releases.',
+            downloads: '7,000+ downloads',
         },
     },
     {
@@ -27,30 +28,26 @@ export const builtProjects: BuiltProject[] = [
         role: 'maintainer',
         featured: {
             summary:
-                'Open-source Minecraft launcher with a customizable UI and built-in Modrinth and CurseForge support. I work on Linux support, packaging and the installer.',
+                'Open-source Minecraft launcher with a customizable UI and built-in Modrinth and CurseForge support. I work on Linux support, packaging and the installer. I also fixed WebKit rendering on Linux.',
         },
+    },
+    {
+        repo: 'lexmit/lexmit',
+        name: 'lexmit',
+        description:
+            'Command-line tool that uses Git history to show which translations in JSON locale files are missing or need review. Modrex and Refract use it.',
+        tech: [tech.typescript],
+        wide: true,
     },
     {
         repo: 'ShulhaOleh/DiplomaProject',
         name: 'Medical Clinic Management System',
         description:
-            'Windows desktop app for clinic staff, defended as my diploma project. Separate workflows for doctors, receptionists and administrators.',
+            'Windows desktop app for clinic appointments and patient records. Separate workflows for doctors, receptionists and administrators.',
         tech: [tech.csharp, tech.wpf, tech.mysql],
         years: '2025',
         tag: 'diploma',
         wide: true,
-    },
-    {
-        repo: 'modrexio/mget',
-        name: 'mget',
-        description: 'One-line curl installer for Linux and macOS. Refract installs with it.',
-        tech: [tech.shell],
-    },
-    {
-        repo: 'ShulhaOleh/mouse-jiggler',
-        name: 'mouse-jiggler',
-        description: 'Cross-platform mouse jiggler.',
-        tech: [tech.cplusplus],
     },
 ]
 

@@ -51,13 +51,13 @@ export function Page({ vm }: { vm: ViewModel }) {
             {'<!doctype html>'}
             <html lang="en">
                 <head>
-                    <BaseHead vm={vm} title={profile.name} />
+                    <BaseHead vm={vm} title={profile.title} />
                     <meta name="description" content={profile.description} />
                     <link rel="canonical" href={`${profile.url}/`} />
 
                     <meta property="og:type" content="website" />
                     <meta property="og:url" content={`${profile.url}/`} />
-                    <meta property="og:title" content={profile.name} />
+                    <meta property="og:title" content={profile.title} />
                     <meta property="og:description" content={profile.description} />
                     <meta property="og:image" content={ogImage} />
                     <meta property="og:image:width" content="1200" />

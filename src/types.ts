@@ -48,6 +48,7 @@ export interface Profile {
     languages: string[]
     githubLogin: string
     url: string
+    title: string
     description: string
     intro: string
     links: ContactLink[]
@@ -67,6 +68,8 @@ export interface BuiltProject {
     homepage?: string
     featured?: {
         summary: string
+        // Rounded down by hand. The app's own updates count too, so it isn't a number of users.
+        downloads?: string
     }
 }
 
