@@ -115,7 +115,7 @@ function EducationRow({ school }: { school: Education }) {
                 </span>
             </span>
             {school.details && (
-                <dl class="col-start-2 mt-2.5 grid grid-cols-[88px_minmax(0,1fr)] gap-x-4 gap-y-1.5 sm:col-span-2">
+                <dl class="col-start-2 mt-2.5 grid grid-cols-[88px_minmax(0,1fr)] gap-x-4 gap-y-1.5 sm:col-end-4">
                     {school.details.map((detail) => (
                         <>
                             <dt class="pt-0.5 font-mono text-[13px] text-muted" safe>
