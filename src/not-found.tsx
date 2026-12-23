@@ -1,11 +1,11 @@
-import { hostOf, Icon } from "./components/ui.tsx";
-import type { ViewModel } from "./data.ts";
-import { iconSprite } from "./icons.ts";
-import { BaseHead } from "./page.tsx";
+import { hostOf, Icon } from './components/ui.tsx'
+import type { ViewModel } from './data.ts'
+import { iconSprite } from './icons.ts'
+import { BaseHead } from './page.tsx'
 
 // Cloudflare Pages serves 404.html with a 404 status for every unknown path.
 export function NotFoundPage({ vm }: { vm: ViewModel }) {
-    const { profile } = vm;
+    const { profile } = vm
     const content = (
         <div class="mx-auto max-w-250 px-5 py-10 md:px-10 md:py-16">
             <a href="/" class="group inline-block">
@@ -29,12 +29,12 @@ export function NotFoundPage({ vm }: { vm: ViewModel }) {
                 </a>
             </main>
         </div>
-    );
-    const sprite = iconSprite();
+    )
+    const sprite = iconSprite()
 
     return (
         <>
-            {"<!doctype html>"}
+            {'<!doctype html>'}
             <html lang="en">
                 <head>
                     <BaseHead vm={vm} title={`Page not found · ${profile.name}`} />
@@ -46,5 +46,5 @@ export function NotFoundPage({ vm }: { vm: ViewModel }) {
                 </body>
             </html>
         </>
-    );
+    )
 }

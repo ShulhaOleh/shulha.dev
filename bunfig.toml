@@ -1,4 +1,7 @@
 [fmt]
+semi = false
+singleQuote = true
+trailingComma = "es5"
 printWidth = 100
 sortTailwindcss = { stylesheet = "./src/styles.css" }
 ignorePatterns = ["bun.lock"]

@@ -1,19 +1,19 @@
-import type { Children, PropsWithChildren } from "@kitajs/html";
-import { iconSvg, type IconName } from "../icons.ts";
-import { sized } from "../images.ts";
-import type { Tech } from "../types.ts";
+import type { Children, PropsWithChildren } from '@kitajs/html'
+import { iconSvg, type IconName } from '../icons.ts'
+import { sized } from '../images.ts'
+import type { Tech } from '../types.ts'
 
-export function Icon({ name, class: className = "size-4" }: { name: IconName; class?: string }) {
-    return iconSvg(name, `shrink-0 ${className}`);
+export function Icon({ name, class: className = 'size-4' }: { name: IconName; class?: string }) {
+    return iconSvg(name, `shrink-0 ${className}`)
 }
 
 const avatarSizes = {
-    sm: { px: 20, class: "size-5" },
-    lg: { px: 44, class: "size-11" },
-} as const;
+    sm: { px: 20, class: 'size-5' },
+    lg: { px: 44, class: 'size-11' },
+} as const
 
 export function Avatar({ src, size }: { src: string; size: keyof typeof avatarSizes }) {
-    const { px, class: className } = avatarSizes[size];
+    const { px, class: className } = avatarSizes[size]
     return (
         <img
             src={sized(src, px)}
@@ -23,7 +23,7 @@ export function Avatar({ src, size }: { src: string; size: keyof typeof avatarSi
             loading="lazy"
             class={`${className} shrink-0 bg-line object-cover`}
         />
-    );
+    )
 }
 
 export function SectionTitle({
@@ -45,7 +45,7 @@ export function SectionTitle({
                 </span>
             )}
         </h2>
-    );
+    )
 }
 
 export function ExternalLink({ href, children }: PropsWithChildren<{ href: string }>) {
@@ -54,7 +54,7 @@ export function ExternalLink({ href, children }: PropsWithChildren<{ href: strin
             {children}
             <Icon name="external" class="size-3.5" />
         </a>
-    );
+    )
 }
 
 export function TechList({ items }: { items: Tech[] }) {
@@ -67,9 +67,9 @@ export function TechList({ items }: { items: Tech[] }) {
                 </span>
             ))}
         </span>
-    );
+    )
 }
 
 export function hostOf(url: string): string {
-    return new URL(url).host.replace(/^www\./, "");
+    return new URL(url).host.replace(/^www\./, '')
 }

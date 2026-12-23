@@ -1,24 +1,24 @@
-import type { BuiltView, ContributionGroup, ViewModel } from "../data.ts";
-import { Avatar, Icon, SectionTitle, TechList } from "./ui.tsx";
+import type { BuiltView, ContributionGroup, ViewModel } from '../data.ts'
+import { Avatar, Icon, SectionTitle, TechList } from './ui.tsx'
 
 function FilterButton({ filter, label }: { filter: string; label: string }) {
     return (
         <button
             type="button"
             data-filter-button={filter}
-            aria-pressed={filter === "all" ? "true" : "false"}
+            aria-pressed={filter === 'all' ? 'true' : 'false'}
             class="cursor-pointer border-r border-line px-3.5 py-1.5 text-muted last:border-r-0 hover:text-ink aria-pressed:bg-surface aria-pressed:text-ink"
         >
             {label}
         </button>
-    );
+    )
 }
 
 function ProjectTile({ project }: { project: BuiltView }) {
     return (
         <a
             href={project.url}
-            class={`group flex min-w-0 flex-col gap-1.5 border border-line bg-surface px-4.5 py-4 hover:border-muted ${project.wide ? "sm:col-span-2" : ""}`}
+            class={`group flex min-w-0 flex-col gap-1.5 border border-line bg-surface px-4.5 py-4 hover:border-muted ${project.wide ? 'sm:col-span-2' : ''}`}
         >
             <span class="flex items-center gap-2.5 font-semibold">
                 <Avatar src={project.avatar} size="sm" />
@@ -61,7 +61,7 @@ function ProjectTile({ project }: { project: BuiltView }) {
                 </span>
             </span>
         </a>
-    );
+    )
 }
 
 function RepoGroup({ group }: { group: ContributionGroup }) {
@@ -81,8 +81,8 @@ function RepoGroup({ group }: { group: ContributionGroup }) {
                 {group.lines.map((line) => (
                     <li class="flex items-start gap-2.5">
                         <Icon
-                            name={line.merged ? "merged" : "open"}
-                            class={`mt-1 size-4 ${line.merged ? "text-accent" : "text-muted"}`}
+                            name={line.merged ? 'merged' : 'open'}
+                            class={`mt-1 size-4 ${line.merged ? 'text-accent' : 'text-muted'}`}
                         />
                         <a href={line.url} class="hover:text-accent" safe>
                             {line.title}
@@ -98,11 +98,11 @@ function RepoGroup({ group }: { group: ContributionGroup }) {
                 )}
             </ul>
         </div>
-    );
+    )
 }
 
 export function ProjectsPanel({ vm }: { vm: ViewModel }) {
-    const repoCount = vm.groups.length;
+    const repoCount = vm.groups.length
 
     return (
         <section
@@ -133,7 +133,7 @@ export function ProjectsPanel({ vm }: { vm: ViewModel }) {
 
             <div data-group="contributed">
                 <SectionTitle
-                    count={`${vm.prCount} PRs, ${repoCount} ${repoCount === 1 ? "repo" : "repos"}`}
+                    count={`${vm.prCount} PRs, ${repoCount} ${repoCount === 1 ? 'repo' : 'repos'}`}
                     aside={
                         <>
                             <span class="flex items-center gap-1.5">
@@ -154,5 +154,5 @@ export function ProjectsPanel({ vm }: { vm: ViewModel }) {
                 ))}
             </div>
         </section>
-    );
+    )
 }

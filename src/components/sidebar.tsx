@@ -1,6 +1,6 @@
-import type { ViewModel } from "../data.ts";
-import type { IconName } from "../icons.ts";
-import { Icon } from "./ui.tsx";
+import type { ViewModel } from '../data.ts'
+import type { IconName } from '../icons.ts'
+import { Icon } from './ui.tsx'
 
 function TabLink({
     tab,
@@ -8,10 +8,10 @@ function TabLink({
     label,
     count,
 }: {
-    tab: "about" | "projects";
-    icon: IconName;
-    label: string;
-    count?: number;
+    tab: 'about' | 'projects'
+    icon: IconName
+    label: string
+    count?: number
 }) {
     return (
         <a
@@ -27,11 +27,11 @@ function TabLink({
                 </span>
             )}
         </a>
-    );
+    )
 }
 
 export function Sidebar({ vm }: { vm: ViewModel }) {
-    const { profile } = vm;
+    const { profile } = vm
 
     return (
         <aside class="flex flex-col gap-8 md:sticky md:top-16 md:self-start">
@@ -66,7 +66,7 @@ export function Sidebar({ vm }: { vm: ViewModel }) {
                     </span>
                     <span class="flex items-center gap-1.5">
                         <Icon name="languages" class="size-3.5" />
-                        <span safe>{profile.languages.join(", ")}</span>
+                        <span safe>{profile.languages.join(', ')}</span>
                     </span>
                 </div>
             </div>
@@ -85,8 +85,8 @@ export function Sidebar({ vm }: { vm: ViewModel }) {
                 {profile.links.map((link) => (
                     <a
                         href={link.href}
-                        target={link.newTab ? "_blank" : undefined}
-                        rel={link.newTab ? "noopener" : undefined}
+                        target={link.newTab ? '_blank' : undefined}
+                        rel={link.newTab ? 'noopener' : undefined}
                         class="group flex items-center gap-2.5 hover:text-accent"
                     >
                         <Icon name={link.icon} class="size-4 text-muted group-hover:text-accent" />
@@ -95,5 +95,5 @@ export function Sidebar({ vm }: { vm: ViewModel }) {
                 ))}
             </div>
         </aside>
-    );
+    )
 }

@@ -1,53 +1,53 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
-@source "../src";
+@source '../src';
 
 /* The system theme, unless the switcher saved another one. */
 @custom-variant dark {
     @media (prefers-color-scheme: dark) {
-        &:where(html:not([data-theme="light"]), html:not([data-theme="light"]) *) {
+        &:where(html:not([data-theme='light']), html:not([data-theme='light']) *) {
             @slot;
         }
     }
 
-    &:where(html[data-theme="dark"], html[data-theme="dark"] *) {
+    &:where(html[data-theme='dark'], html[data-theme='dark'] *) {
         @slot;
     }
 }
 
 @font-face {
-    font-family: "Atkinson Hyperlegible Next";
+    font-family: 'Atkinson Hyperlegible Next';
     font-weight: 400;
     font-display: swap;
-    src: url("/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2") format("woff2");
+    src: url('/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2') format('woff2');
 }
 
 @font-face {
-    font-family: "Atkinson Hyperlegible Next";
+    font-family: 'Atkinson Hyperlegible Next';
     font-weight: 500;
     font-display: swap;
-    src: url("/fonts/atkinson-hyperlegible-next-latin-500-normal.woff2") format("woff2");
+    src: url('/fonts/atkinson-hyperlegible-next-latin-500-normal.woff2') format('woff2');
 }
 
 @font-face {
-    font-family: "Atkinson Hyperlegible Next";
+    font-family: 'Atkinson Hyperlegible Next';
     font-weight: 600;
     font-display: swap;
-    src: url("/fonts/atkinson-hyperlegible-next-latin-600-normal.woff2") format("woff2");
+    src: url('/fonts/atkinson-hyperlegible-next-latin-600-normal.woff2') format('woff2');
 }
 
 @font-face {
-    font-family: "JetBrains Mono";
+    font-family: 'JetBrains Mono';
     font-weight: 400;
     font-display: swap;
-    src: url("/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");
+    src: url('/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');
 }
 
 @font-face {
-    font-family: "JetBrains Mono";
+    font-family: 'JetBrains Mono';
     font-weight: 500;
     font-display: swap;
-    src: url("/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2");
+    src: url('/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
 }
 
 @theme {
@@ -77,11 +77,11 @@
     :root {
         color-scheme: light dark;
 
-        &[data-theme="light"] {
+        &[data-theme='light'] {
             color-scheme: light;
         }
 
-        &[data-theme="dark"] {
+        &[data-theme='dark'] {
             color-scheme: dark;
         }
     }
@@ -100,17 +100,17 @@
     }
 }
 
-html[data-tab="about"] [data-panel="projects"],
-html[data-tab="projects"] [data-panel="about"],
-html[data-filter="built"] [data-group="contributed"],
-html[data-filter="contributed"] [data-group="built"],
+html[data-tab='about'] [data-panel='projects'],
+html[data-tab='projects'] [data-panel='about'],
+html[data-filter='built'] [data-group='contributed'],
+html[data-filter='contributed'] [data-group='built'],
 html:not(.js) [data-filters],
 html:not(.js) [data-theme-toggle] {
     display: none;
 }
 
-html[data-tab="about"] [data-tab-link="about"],
-html[data-tab="projects"] [data-tab-link="projects"] {
+html[data-tab='about'] [data-tab-link='about'],
+html[data-tab='projects'] [data-tab-link='projects'] {
     @apply font-medium text-ink;
 
     & svg {

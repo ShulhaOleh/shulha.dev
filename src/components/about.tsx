@@ -1,33 +1,33 @@
-import type { BuiltView, ViewModel } from "../data.ts";
-import { sized } from "../images.ts";
-import type { Education, RichText } from "../types.ts";
-import { Avatar, ExternalLink, hostOf, Icon, SectionTitle, TechList } from "./ui.tsx";
+import type { BuiltView, ViewModel } from '../data.ts'
+import { sized } from '../images.ts'
+import type { Education, RichText } from '../types.ts'
+import { Avatar, ExternalLink, hostOf, Icon, SectionTitle, TechList } from './ui.tsx'
 
 function Rich({ parts }: { parts: RichText }) {
     return (
         <>
             {parts.map((part) =>
-                typeof part === "string" ? (
+                typeof part === 'string' ? (
                     <span safe>{part}</span>
                 ) : (
                     <a href={part.href} class="text-accent hover:underline" safe>
                         {part.text}
                     </a>
-                ),
+                )
             )}
         </>
-    );
+    )
 }
 
 function FeaturedCard({ project }: { project: BuiltView }) {
-    const featured = project.featured!;
+    const featured = project.featured!
 
     return (
         <article class="grid grid-cols-[44px_minmax(0,1fr)] gap-x-4 gap-y-1 border border-line bg-surface px-5.5 py-5">
             <Avatar src={project.avatar} size="lg" />
             <div>
                 <div class="font-mono text-xs text-muted" safe>
-                    {[project.role, project.release].filter((part) => part).join(" · ")}
+                    {[project.role, project.release].filter((part) => part).join(' · ')}
                 </div>
                 <h3 class="text-lg font-semibold" safe>
                     {project.name}
@@ -50,7 +50,7 @@ function FeaturedCard({ project }: { project: BuiltView }) {
                 </span>
             </div>
         </article>
-    );
+    )
 }
 
 function SchoolLogo({ school }: { school: Education }) {
@@ -70,9 +70,9 @@ function SchoolLogo({ school }: { school: Education }) {
         >
             {school.initials}
         </span>
-    );
+    )
 
-    if (!school.href) return <span class="row-span-2">{logo}</span>;
+    if (!school.href) return <span class="row-span-2">{logo}</span>
 
     return (
         <a
@@ -83,7 +83,7 @@ function SchoolLogo({ school }: { school: Education }) {
         >
             {logo}
         </a>
-    );
+    )
 }
 
 function EducationRow({ school }: { school: Education }) {
@@ -129,11 +129,11 @@ function EducationRow({ school }: { school: Education }) {
                 </dl>
             )}
         </div>
-    );
+    )
 }
 
 export function AboutPanel({ vm }: { vm: ViewModel }) {
-    const { profile } = vm;
+    const { profile } = vm
 
     return (
         <section
@@ -176,5 +176,5 @@ export function AboutPanel({ vm }: { vm: ViewModel }) {
                 ))}
             </div>
         </section>
-    );
+    )
 }
