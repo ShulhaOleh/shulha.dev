@@ -3,7 +3,9 @@ import { join } from "node:path";
 import * as si from "simple-icons";
 import { optimize } from "svgo";
 
-const modules = join(import.meta.dir, "..", "node_modules");
+const root = join(import.meta.dir, "..");
+const lucideDir = join(root, "node_modules", "lucide-static", "icons");
+const localDir = join(root, "content", "icons");
 
 const lucide = {
     pin: "map-pin",
@@ -21,13 +23,11 @@ const lucide = {
     moon: "moon",
 } as const;
 
-const tabler = {
-    linkedin: "brand-linkedin",
-} as const;
-
-const devicon = {
-    csharp: "csharp/csharp-plain",
-    mysql: "mysql/mysql-original",
+// Icons that lucide and simple-icons don't have are stored in content/icons.
+const local = {
+    linkedin: { stroke: true, viewBox: "0 0 24 24" },
+    csharp: { stroke: false, viewBox: "0 0 128 128" },
+    mysql: { stroke: false, viewBox: "0 0 128 128" },
 } as const;
 
 const brands = {
@@ -52,8 +52,7 @@ const brands = {
     linux: si.siLinux,
 } as const;
 
-export type IconName =
-    keyof typeof lucide | keyof typeof tabler | keyof typeof devicon | keyof typeof brands;
+export type IconName = keyof typeof lucide | keyof typeof local | keyof typeof brands;
 
 interface IconData {
     body: string;
@@ -70,21 +69,15 @@ function svgBody(file: string): string {
 const icons = new Map<IconName, IconData>();
 
 for (const [name, file] of Object.entries(lucide)) {
-    const body = svgBody(join(modules, "lucide-static", "icons", `${file}.svg`));
+    const body = svgBody(join(lucideDir, `${file}.svg`));
     icons.set(name as IconName, { body, stroke: true, viewBox: "0 0 24 24" });
 }
 
-for (const [name, file] of Object.entries(tabler)) {
-    const body = svgBody(join(modules, "@tabler", "icons", "icons", "outline", `${file}.svg`));
-    icons.set(name as IconName, { body, stroke: true, viewBox: "0 0 24 24" });
-}
-
-for (const [name, file] of Object.entries(devicon)) {
-    const body = svgBody(join(modules, "devicon", "icons", `${file}.svg`)).replace(
-        /\s?fill="[^"]*"/g,
-        "",
-    );
-    icons.set(name as IconName, { body, stroke: false, viewBox: "0 0 128 128" });
+for (const [name, { stroke, viewBox }] of Object.entries(local)) {
+    const svg = svgBody(join(localDir, `${name}.svg`));
+    // Filled icons take the text color, so their own fills are removed.
+    const body = stroke ? svg : svg.replace(/\s?fill="[^"]*"/g, "");
+    icons.set(name as IconName, { body, stroke, viewBox });
 }
 
 for (const [name, icon] of Object.entries(brands)) {
