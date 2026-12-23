@@ -1,8 +1,11 @@
+import { applyTheme, type Theme } from "./theme.ts";
+
 type Tab = "about" | "projects";
 
 const root = document.documentElement;
 const tabLinks = document.querySelectorAll<HTMLAnchorElement>("[data-tab-link]");
 const filterButtons = document.querySelectorAll<HTMLButtonElement>("[data-filter-button]");
+const themeToggle = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
 
 function currentTab(): Tab {
     return location.hash === "#projects" ? "projects" : "about";
@@ -22,6 +25,24 @@ function setFilter(filter: string): void {
         button.setAttribute("aria-pressed", String(button.dataset.filterButton === filter));
     }
 }
+
+function currentTheme(): Theme {
+    const saved = root.dataset.theme as Theme | undefined;
+    return saved ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+}
+
+// Cross-fades the page where the browser can; styles.css sets the timing.
+function switchTheme(theme: Theme): void {
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (still || !("startViewTransition" in document)) applyTheme(theme);
+    else document.startViewTransition(() => applyTheme(theme));
+}
+
+themeToggle?.addEventListener("click", () => {
+    const theme = currentTheme() === "dark" ? "light" : "dark";
+    switchTheme(theme);
+    localStorage.setItem("theme", theme);
+});
 
 window.addEventListener("hashchange", () => showTab(currentTab()));
 

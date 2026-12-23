@@ -17,6 +17,8 @@ const lucide = {
     star: "star",
     mail: "mail",
     file: "file-text",
+    sun: "sun",
+    moon: "moon",
 } as const;
 
 const tabler = {

@@ -5,12 +5,13 @@ import type { ViewModel } from "./data.ts";
 import { iconSprite } from "./icons.ts";
 import { sized } from "./images.ts";
 import { personJsonLd } from "./seo.ts";
+import { type Theme, themeScript } from "./theme.ts";
 
 const bootScript = `(()=>{const d=document.documentElement;d.classList.add("js");d.dataset.tab=location.hash==="#projects"?"projects":"about";d.dataset.filter="all"})()`;
 
 // kitajs doesn't type `media` on <meta>.
-function themeColor(color: string, scheme: "light" | "dark"): string {
-    return `<meta name="theme-color" content="${color}" media="(prefers-color-scheme: ${scheme})">`;
+function themeColor(color: string, scheme: Theme): string {
+    return `<meta name="theme-color" content="${color}" media="(prefers-color-scheme: ${scheme})" data-scheme="${scheme}">`;
 }
 
 // Tags every page shares. Asset paths are relative to .build/, where the pages are written.
@@ -23,6 +24,7 @@ export function BaseHead({ vm, title }: { vm: ViewModel; title: string }) {
             <meta name="color-scheme" content="light dark" />
             {themeColor("#fbf1c7", "light")}
             {themeColor("#282828", "dark")}
+            <script>{themeScript}</script>
             <link rel="icon" href={sized(vm.avatar, 32)} />
             <link rel="apple-touch-icon" href={vm.avatar} />
             <link rel="stylesheet" href="../src/styles.css" />

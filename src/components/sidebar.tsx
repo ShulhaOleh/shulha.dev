@@ -36,9 +36,26 @@ export function Sidebar({ vm }: { vm: ViewModel }) {
     return (
         <aside class="flex flex-col gap-8 md:sticky md:top-16 md:self-start">
             <div>
-                <h1 class="text-lg font-semibold" safe>
-                    {profile.name}
-                </h1>
+                <div class="flex items-center justify-between gap-4">
+                    <h1 class="text-lg font-semibold" safe>
+                        {profile.name}
+                    </h1>
+                    <button
+                        type="button"
+                        data-theme-toggle
+                        aria-label="Switch between light and dark theme"
+                        class="-m-2 grid cursor-pointer p-2 text-muted hover:text-accent"
+                    >
+                        <Icon
+                            name="moon"
+                            class="col-start-1 row-start-1 size-4 motion-safe:transition-[opacity,rotate] motion-safe:duration-200 dark:rotate-90 dark:opacity-0"
+                        />
+                        <Icon
+                            name="sun"
+                            class="col-start-1 row-start-1 size-4 -rotate-90 opacity-0 motion-safe:transition-[opacity,rotate] motion-safe:duration-200 dark:rotate-0 dark:opacity-100"
+                        />
+                    </button>
+                </div>
                 <p class="text-muted" safe>
                     {profile.role}
                 </p>

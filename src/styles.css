@@ -2,6 +2,19 @@
 
 @source "../src";
 
+/* The system theme, unless the switcher saved another one. */
+@custom-variant dark {
+    @media (prefers-color-scheme: dark) {
+        &:where(html:not([data-theme="light"]), html:not([data-theme="light"]) *) {
+            @slot;
+        }
+    }
+
+    &:where(html[data-theme="dark"], html[data-theme="dark"] *) {
+        @slot;
+    }
+}
+
 @font-face {
     font-family: "Atkinson Hyperlegible Next";
     font-weight: 400;
@@ -49,8 +62,8 @@
     --color-accent: #af3a03;
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
+:root {
+    @variant dark {
         --color-page: #282828;
         --color-surface: #32302f;
         --color-line: #504945;
@@ -63,6 +76,14 @@
 @layer base {
     :root {
         color-scheme: light dark;
+
+        &[data-theme="light"] {
+            color-scheme: light;
+        }
+
+        &[data-theme="dark"] {
+            color-scheme: dark;
+        }
     }
 
     body {
@@ -83,7 +104,8 @@ html[data-tab="about"] [data-panel="projects"],
 html[data-tab="projects"] [data-panel="about"],
 html[data-filter="built"] [data-group="contributed"],
 html[data-filter="contributed"] [data-group="built"],
-html:not(.js) [data-filters] {
+html:not(.js) [data-filters],
+html:not(.js) [data-theme-toggle] {
     display: none;
 }
 
@@ -93,5 +115,38 @@ html[data-tab="projects"] [data-tab-link="projects"] {
 
     & svg {
         @apply text-accent;
+    }
+}
+
+/* The theme switch fades the whole page, except the switcher, which plays its own animation. */
+[data-theme-toggle] {
+    view-transition-name: theme-toggle;
+}
+
+::view-transition {
+    pointer-events: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 200ms;
+}
+
+::view-transition-old(theme-toggle) {
+    display: none;
+}
+
+::view-transition-new(theme-toggle) {
+    animation: none;
+}
+
+/* The page isn't under the mouse during the fade, so the switcher's hover look is held here. */
+@media (hover: hover) {
+    html:active-view-transition {
+        cursor: pointer;
+
+        & [data-theme-toggle] {
+            @apply text-accent;
+        }
     }
 }
