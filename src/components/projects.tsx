@@ -1,5 +1,5 @@
 import type { BuiltView, ContributionGroup, ViewModel } from '../data.ts'
-import { Avatar, Icon, SectionTitle, TechList } from './ui.tsx'
+import { Avatar, ExternalLink, hostOf, Icon, SectionTitle, TechList } from './ui.tsx'
 
 function FilterButton({ filter, label }: { filter: string; label: string }) {
     return (
@@ -16,26 +16,40 @@ function FilterButton({ filter, label }: { filter: string; label: string }) {
 
 function ProjectTile({ project }: { project: BuiltView }) {
     return (
-        <a
-            href={project.url}
-            class={`group flex min-w-0 flex-col gap-1.5 border border-line bg-surface px-4.5 py-4 hover:border-muted ${project.wide ? 'sm:col-span-2' : ''}`}
+        <article
+            class={`relative flex min-w-0 flex-col gap-1.5 border border-line bg-surface px-4.5 py-4 hover:border-muted ${project.wide ? 'sm:col-span-2' : ''}`}
         >
-            <span class="flex items-center gap-2.5 font-semibold">
-                <Avatar src={project.avatar} size="sm" />
-                <span class="group-hover:text-accent" safe>
-                    {project.name}
+            <div class="flex flex-col items-start gap-x-4 gap-y-1 sm:flex-row sm:items-center sm:justify-between">
+                <span class="flex items-center gap-2.5 font-semibold">
+                    <Avatar src={project.avatar} size="sm" />
+                    {/* The link's ::after covers the card, so a click anywhere opens the repo. */}
+                    <a
+                        href={project.url}
+                        class="after:absolute after:inset-0 hover:text-accent"
+                        safe
+                    >
+                        {project.name}
+                    </a>
+                    {[project.role, project.tag]
+                        .filter((tag) => tag !== undefined)
+                        .map((tag) => (
+                            <span
+                                class="border border-accent px-1.75 py-px font-mono text-[11px] font-normal text-accent"
+                                safe
+                            >
+                                {tag}
+                            </span>
+                        ))}
                 </span>
-                {[project.role, project.tag]
-                    .filter((tag) => tag !== undefined)
-                    .map((tag) => (
-                        <span
-                            class="border border-accent px-1.75 py-px font-mono text-[11px] font-normal text-accent"
-                            safe
-                        >
-                            {tag}
-                        </span>
-                    ))}
-            </span>
+                {project.homepage && (
+                    // `relative` keeps this link above the one that covers the card.
+                    <span class="relative font-mono text-[13px]">
+                        <ExternalLink href={project.homepage}>
+                            {hostOf(project.homepage)}
+                        </ExternalLink>
+                    </span>
+                )}
+            </div>
             <span class="text-muted" safe>
                 {project.description}
             </span>
@@ -60,7 +74,7 @@ function ProjectTile({ project }: { project: BuiltView }) {
                     <span safe>{project.years}</span>
                 </span>
             </span>
-        </a>
+        </article>
     )
 }
 
